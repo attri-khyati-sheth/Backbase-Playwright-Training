@@ -80,8 +80,8 @@ test('empty username and password displays validation error', async ({ page }) =
 
 test('locaked out user displays validation error', async ({ page }) => {
   await page.goto('https://www.saucedemo.com/');
-  await page.getByPlaceholder('Username').fill('locked_out_user',{ delay: 100 });
-  await page.getByPlaceholder('Password').fill('secret_sauce',{ delay: 100 });
+  await page.getByPlaceholder('Username').fill('locked_out_user',{ delay: 10000 });
+  await page.getByPlaceholder('Password').fill('secret_sauce',{ delay: 1000 });
   await page.getByRole('button', { name: 'Login' }).click();
 
   await expect(page.locator('[data-test="error"]'))
